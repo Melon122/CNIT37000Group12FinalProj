@@ -1,4 +1,4 @@
-# AI vs Classical Cipher Breaking (CNIT 344, Track B)
+# AI vs Classical Cipher Breaking (CNIT 370, Track B)
 
 **Research question:** Can an AI (LLM) break Vigenère and substitution ciphers as well as
 classical frequency attacks? How does ciphertext length affect each method?

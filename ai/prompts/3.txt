@@ -1,0 +1,10 @@
+You are a cryptanalyst. The following ciphertext was produced by a Vigenere cipher with an unknown key of 3-12 letters.
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+AMSAXSUAQELQQVHZBMQLIIUNXXFRLGSTXGCBZPXAFRCFMVHBOETRFGIWOACFNVRCPIKNLPDVHXFRAFHIQGJNLSWQJTMENSUALJDR
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>

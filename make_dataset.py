@@ -1,7 +1,7 @@
 """PERSON 1. Builds data/dataset.csv from a plain-text English book.
 Usage: python make_dataset.py data/book.txt
 """
-import csv, random, sys
+import csv, os, random, sys
 from common import clean, vigenere_encrypt, sub_encrypt, ALPHA
 
 LENGTHS = [100, 300, 1000]      # ciphertext lengths to test
@@ -25,6 +25,7 @@ def main(book):
                     ct = sub_encrypt(pt, key)
                 n += 1
                 rows.append(dict(id=n, cipher=cipher, key=key, length=L, plaintext=pt, ciphertext=ct))
+    os.makedirs("data", exist_ok=True)
     with open("data/dataset.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=rows[0].keys())
         w.writeheader(); w.writerows(rows)

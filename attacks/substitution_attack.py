@@ -46,6 +46,7 @@ if __name__ == "__main__":
         key, pt = break_substitution(r["ciphertext"], scorer)
         out.append(dict(id=r["id"], method="classical", recovered_key=key, recovered_plaintext=pt, time_sec=round(time.time() - t, 3)))
         print(f"  sample {r['id']} done")
+    os.makedirs("results", exist_ok=True)
     with open("results/classical_substitution.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=out[0].keys()); w.writeheader(); w.writerows(out)
     print(f"Done: {len(out)} samples -> results/classical_substitution.csv")

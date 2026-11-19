@@ -38,21 +38,22 @@ def make_prompts():
     os.makedirs("ai/prompts", exist_ok=True); os.makedirs("ai/responses", exist_ok=True)
     s = pick_samples()
     for r in s:
-        open(f"ai/prompts/{r['id']}.txt", "w").write(PROMPT.format(cipher_desc=DESC[r["cipher"]], ct=r["ciphertext"]))
+        open(f"ai/prompts/{r['id']}.txt", "w", encoding="utf-8").write(PROMPT.format(cipher_desc=DESC[r["cipher"]], ct=r["ciphertext"]))
     print(f"{len(s)} prompts written to ai/prompts/. Save replies to ai/responses/<id>.txt")
 
 def collect():
     out = []
     for fn in sorted(os.listdir("ai/responses"), key=lambda x: int(x.split(".")[0]) if x[0].isdigit() else 0):
         if not fn.endswith(".txt"): continue
-        rid = fn[:-4]; txt = open(f"ai/responses/{fn}").read()
+        rid = fn[:-4]; txt = open(f"ai/responses/{fn}", encoding="utf-8", errors="ignore").read()
         key = re.findall(r"KEY:\s*([A-Za-z]+)", txt)
         pt = re.findall(r"PLAINTEXT:\s*([A-Za-z ]+)", txt)
         tfile = f"ai/responses/{rid}.time"
         t = open(tfile).read().strip() if os.path.exists(tfile) else ""
         out.append(dict(id=rid, method="ai", recovered_key=key[-1].upper() if key else "",
                         recovered_plaintext=re.sub(r"[^A-Z]", "", pt[-1].upper()) if pt else "", time_sec=t))
-    with open("results/ai.csv", "w", newline="") as f:
+    os.makedirs("results", exist_ok=True)
+    with open("results/ai.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["id","method","recovered_key","recovered_plaintext","time_sec"])
         w.writeheader(); w.writerows(out)
     print(f"Collected {len(out)} AI answers -> results/ai.csv")

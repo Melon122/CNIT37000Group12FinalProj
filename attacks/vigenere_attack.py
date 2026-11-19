@@ -42,6 +42,7 @@ if __name__ == "__main__":
         t = time.time()
         key, pt = break_vigenere(r["ciphertext"])
         out.append(dict(id=r["id"], method="classical", recovered_key=key, recovered_plaintext=pt, time_sec=round(time.time() - t, 4)))
+    os.makedirs("results", exist_ok=True)
     with open("results/classical_vigenere.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=out[0].keys()); w.writeheader(); w.writerows(out)
     print(f"Done: {len(out)} samples -> results/classical_vigenere.csv")
