@@ -3,71 +3,147 @@
 **Research question:** Can an AI (LLM) break Vigenère and substitution ciphers as well as
 classical frequency attacks? How does ciphertext length affect each method?
 
-All code is tested and runs with Python 3 + `pandas` + `matplotlib`
-(`pip install pandas matplotlib`). Run every command from this folder.
+All scripts are tested on Windows 11 (PowerShell) with Python 3.12, `pandas`, and `matplotlib`.
+**Always run every command from the repository root folder.**
 
 ---
 
-## Day 1 — Everyone (30 min meeting)
-1. One person creates a GitHub repo, uploads this folder, and adds all 6 members.
-2. Assign roles (below). Make a group chat.
-3. Agree: **nobody changes `common.py` or the CSV column names** without telling the group.
+## Quick Setup (Windows 11 / PowerShell) — Everyone Do This First
 
-## Day 1–2 — Person 1: Dataset
-1. Go to https://www.gutenberg.org, download **two** different books as "Plain Text UTF-8".
-   - Book A → save as `data/book.txt` (used to make the test samples)
-   - Book B → save as `data/train_corpus.txt` (used to train the substitution scorer)
-2. Delete the Gutenberg header/footer (license text at top and bottom) from both files.
-3. Run: `python make_dataset.py data/book.txt`
-4. Check `data/dataset.csv` has 60 rows, push it to GitHub, tell the group. ✅
-   (Seed is fixed, so the dataset is reproducible.)
+1. **Check if Python is installed:**
+   ```powershell
+   py --version
+   ```
+   If `py` is not recognized, install Python 3.12, then close and reopen VS Code/PowerShell:
+   ```powershell
+   winget install -e --id Python.Python.3.12
+   ```
 
-## Day 3–7 — Person 2: Vigenère classical attack
-1. Read `attacks/vigenere_attack.py` and make sure you can explain every function
-   (Index of Coincidence → key length, chi-squared → each key letter).
-2. Run: `python attacks/vigenere_attack.py` → `results/classical_vigenere.csv`
-3. Write half a page for the report: how the attack works + 1 source
-   (e.g., Stallings textbook chapter on classical ciphers).
+2. **Create and activate the virtual environment (`.venv`):**
+   ```powershell
+   py -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+   *(If PowerShell blocks activation, run this once and retry `.\.venv\Scripts\Activate.ps1`:)*
+   ```powershell
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+   ```
 
-## Day 3–7 — Person 3: Substitution classical attack
-1. Read `attacks/substitution_attack.py` (frequency start → hill climbing with quadgram scores).
-2. Run: `python attacks/substitution_attack.py data/train_corpus.txt` (~1–2 min)
-   → `results/classical_substitution.csv`
-3. Write half a page for the report: how the attack works + 1 source.
-
-## Day 3–7 — Person 4: AI attack
-1. Run: `python ai/ai_solver.py prompts` → 30 prompts in `ai/prompts/`
-2. For each prompt: open a **new chat** in the LLM, paste it, start a timer.
-   Save the whole reply as `ai/responses/<id>.txt` and the seconds as `ai/responses/<id>.time`.
-   Use the **same model** for all 30. Do not edit the prompt.
-3. Run: `python ai/ai_solver.py collect` → `results/ai.csv`
-4. Write down: model name/version, date, any refusals or weird behaviour (good for Discussion).
-
-## Day 3–10 — Person 5: Evaluation and charts
-1. Once any results file exists, run: `python evaluate.py`
-2. Outputs: `results/summary.csv` (main table) and `results/accuracy_*.png` (charts).
-3. Re-run after everyone finishes (Day 8–10). Send the table + charts to Person 6.
-
-## Day 3–13 — Person 6: Report and slides
-Fill `report/report_outline.md`. Start Intro, Background and Method on Day 3;
-add Results/Discussion when Person 5 sends the numbers.
-
-## Day 11–14 — Everyone
-- Day 11–12: each person reviews the report section about their part.
-- Day 13: practice presentation (each person presents their part).
-- Day 14: buffer → submit.
+3. **Install required packages and verify imports:**
+   ```powershell
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   python -c "import common, pandas, matplotlib; print('All imports OK')"
+   ```
 
 ---
 
-## Metrics (computed by `evaluate.py`)
+## Repository Structure & Shared Files
+
+```text
+.
+├── common.py                  # Shared helpers (DO NOT edit without group approval)
+├── make_dataset.py            # Person 1: generates data/dataset.csv
+├── evaluate.py                # Person 5: merges results and generates charts
+├── requirements.txt           # Python dependencies
+├── attacks/
+│   ├── vigenere_attack.py     # Person 2: classical Vigenère attack
+│   └── substitution_attack.py # Person 3: classical substitution attack
+├── ai/
+│   ├── ai_solver.py           # Person 4: generates prompts & collects LLM replies
+│   ├── prompts/               # 30 generated prompts (5 per cipher + length)
+│   └── responses/             # Person 4 saves LLM replies (<id>.txt, <id>.time)
+├── data/
+│   ├── book.txt               # Source text for dataset generation
+│   ├── train_corpus.txt       # Separate text for quadgram training (no overlap)
+│   └── dataset.csv            # 60 shared test samples (DO NOT regenerate)
+├── results/                   # Output CSVs and PNG charts
+└── report/
+    └── report_outline.md      # Person 6: final report draft
+```
+
+**Shared-file rule:** Do **not** modify `common.py`, `make_dataset.py`, `data/dataset.csv`, or CSV column names without coordinating with the group.
+
+---
+
+## Group Responsibilities (Scoped for ≤24 Hours per Person)
+
+| Person | Role | Files to Use / Edit | Output Files |
+|---|---|---|---|
+| **Person 1** | Setup & Dataset | `make_dataset.py`, `data/book.txt`, `data/train_corpus.txt`, `README.md`, `requirements.txt` | `data/dataset.csv` (60 rows), `ai/prompts/` |
+| **Person 2** | Classical Vigenère | `attacks/vigenere_attack.py`, `data/dataset.csv` | `results/classical_vigenere.csv` |
+| **Person 3** | Classical Substitution | `attacks/substitution_attack.py`, `data/dataset.csv`, `data/train_corpus.txt` | `results/classical_substitution.csv` |
+| **Person 4** | AI (LLM) Attack | `ai/ai_solver.py`, `ai/prompts/*.txt`, `ai/responses/` | `results/ai.csv` |
+| **Person 5** | Evaluation & Charts | `evaluate.py`, `results/*.csv` | `results/all_results.csv`, `results/summary.csv`, `results/accuracy_*.png` |
+| **Person 6** | Report & Slides | `report/report_outline.md`, `results/summary.csv`, `results/accuracy_*.png` | Final report & slides |
+
+---
+
+## Step-by-Step Execution by Role
+
+### Person 1 — Repository Setup & Dataset (Complete)
+1. Verified Python environment, `.venv`, `requirements.txt`, and `.gitignore`.
+2. Prepared two non-overlapping English text files (`data/book.txt` and `data/train_corpus.txt`).
+3. Generated the shared 60-sample dataset (`SEED = 344`) and 30 AI prompts:
+   ```powershell
+   python make_dataset.py data/book.txt
+   python ai/ai_solver.py prompts
+   ```
+
+### Person 2 — Classical Vigenère Attack
+1. Review `attacks/vigenere_attack.py` (Index of Coincidence → key length, chi-squared → key letters).
+2. Run from the repo root:
+   ```powershell
+   python attacks/vigenere_attack.py
+   ```
+3. Verify `results/classical_vigenere.csv` (30 rows), commit, and push.
+4. Write half a page for the report explaining the attack + 1 source.
+
+### Person 3 — Classical Substitution Attack
+1. Review `attacks/substitution_attack.py` (frequency start + hill climbing with quadgram scores).
+2. Run from the repo root (~1–2 min):
+   ```powershell
+   python attacks/substitution_attack.py data/train_corpus.txt
+   ```
+3. Verify `results/classical_substitution.csv` (30 rows), commit, and push.
+4. Write half a page for the report explaining the attack + 1 source.
+
+### Person 4 — AI (LLM) Attack (30 Samples Total)
+1. Prompts are already generated in `ai/prompts/` (or regenerate with `python ai/ai_solver.py prompts`).
+2. For each of the 30 prompts: open a **new chat**, paste the prompt unchanged, and time the response.
+   - Save the full reply to `ai/responses/<id>.txt`
+   - Save the elapsed seconds to `ai/responses/<id>.time` (optional)
+   - Use the **same model** for all 30 samples.
+3. Collect results into `results/ai.csv`:
+   ```powershell
+   python ai/ai_solver.py collect
+   ```
+4. Record the model name/version, date, and any refusals or unusual behavior for the Discussion section. Commit and push `ai/responses/` and `results/ai.csv`.
+
+### Person 5 — Evaluation & Charts
+1. Pull all teammates' result CSVs (`git pull`), then run:
+   ```powershell
+   python evaluate.py
+   ```
+2. Verify outputs: `results/all_results.csv`, `results/summary.csv`, `results/accuracy_vigenere.png`, and `results/accuracy_substitution.png`.
+3. Commit and push the results, and share the table and charts with Person 6.
+
+### Person 6 — Report & Slides
+1. Fill in `report/report_outline.md` (start Intro, Background, and Method early; add Results and Discussion once Person 5 pushes the outputs).
+
+---
+
+## Metrics (Computed by `evaluate.py`)
+
 | Metric | Meaning |
 |---|---|
 | `mean_accuracy` | % of plaintext letters recovered correctly |
 | `success_rate` | % of samples with ≥95% accuracy |
 | `key_correct_rate` | % of samples where the exact key was recovered |
-| `mean_time_sec` | average time per sample |
+| `mean_time_sec` | Average time per sample (seconds) |
 
-## Our test run (sample text, classical only) — your numbers will differ
+## Reference Test Run (Sample Text, Classical Only) — Your Numbers Will Differ
+
 | Cipher | Length | Accuracy |
 |---|---|---|
 | Vigenère | 100 / 300 / 1000 | 51% / 100% / 100% |
