@@ -1,0 +1,13 @@
+cipher,method,length,samples,mean_accuracy,success_rate,key_correct_rate,mean_time_sec
+substitution,ai,100,5,0.998,1.0,0.0,147.8
+substitution,ai,300,5,0.713,0.4,0.0,89.46
+substitution,ai,1000,5,0.569,0.4,0.4,62.7
+substitution,classical,100,10,0.494,0.3,0.0,0.608
+substitution,classical,300,10,0.955,0.9,0.1,2.158
+substitution,classical,1000,10,1.0,1.0,0.5,6.784
+vigenere,ai,100,5,1.0,1.0,1.0,54.18
+vigenere,ai,300,5,1.0,1.0,1.0,20.8
+vigenere,ai,1000,5,1.0,1.0,1.0,23.48
+vigenere,classical,100,10,0.673,0.2,0.2,0.004
+vigenere,classical,300,10,0.991,0.9,0.8,0.005
+vigenere,classical,1000,10,1.0,1.0,1.0,0.013
