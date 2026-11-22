@@ -1,0 +1,17 @@
+You are a cryptanalyst. The following ciphertext was produced by a Vigenere cipher with an unknown key of 3-12 letters.
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+JGAQRCUCGXLWHDDOZUETHBDGVGMDCJUCSODSHAMJSZUVGHJAIRDYFZJZFTHLDDWTMGJHFJDJVDJUUWHXEKBZMHLXNFURGJGWHNUSTHQSAEMKMDDBXGKBSDDSIHDOSZYMCJGSJSZQSEQCWCDHHHUATHCXWQQKVNJJGWRTKYMWIRZQRFESTUDFEUWHFGECXEQKELWODSHRSDCSDDPJQSSNMFKWEEZKMVHDVMNMBCZQUWRDWDUWHXZQMVOSWBKEUZDBZTETLYSKQHVYVWBKKQHVXDKXNOYMYCDLXDSTUWHSAIDE
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+The ciphertext decrypts cleanly with a 3-letter key. It reads as English throughout and comes from Conan Doyle's "The Red-Headed League" (the Red-Headed League advertisement scene).
+
+The index of coincidence supports this. It is high (about 0.064) at lengths 3, 6, 9 and 12, which are multiples of 3. Frequency analysis at each of those lengths gives the same repeating key, QZS (QZSQZS and so on). Decrypting with it gives the plaintext below. The first few letters read as "THIASKED", which looks like a small oddity at the start of the passage rather than a key error, since everything after it is fluent English.
+
+KEY: QZS
+PLAINTEXT: THIASKEDOHMERELYACOUPLEOFHUNDREDAYEARBUTTHEWORKISSLIGHTANDITNEEDNOTINTERFEREVERYMUCHWITHONESOTHEROCCUPATIONSWELLYOUCANEASILYTHINKTHATTHATMADEMEPRICKUPMYEARSFORTHEBUSINESSHASNOTBEENOVERGOODFORSOMEYEARSANDANEXTRACOUPLEOFHUNDREDWOULDHAVEBEENVERYHANDYTELLMEALLABOUTITSAIDIWELLSAIDHESHOWINGMETHEADVERTISEM
