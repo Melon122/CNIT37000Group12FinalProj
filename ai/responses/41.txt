@@ -1,0 +1,19 @@
+You are a cryptanalyst. The following ciphertext was produced by a monoalphabetic substitution cipher (random 26-letter key).
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+PBVRXIKQLKTQYLXWCQLBXREKRKEPWDBXVQBQVBPKLPQBBKRLTXRBPKEJAJSEBXHXDKRWOPBJUJAUWBPDKPKUJLIKRAUWYYWSOBXPJIKJPXYWEJALXUKLPQBBPKMQLWSKLLQVJSELBJRBKEXTTTXRBPKJEERKLLBPJBUJLOWIKSQLWSBPKJEIKRBWLKDKSBWSKIKRPXVKBXLKKLQHPJLWOPBJLBPJBJOJWSDRPXYDKLTRXDSXRBPLXQBPKJLBJSEUKLBKIKRADJSUPXPJEJLPJEKXTRKEWSPWLPJWRPJEBRJD
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+I solved it by crib-dragging on "THE", "ADVERTISEMENT" and "SHUTTERS". It reads as a passage from Conan Doyle's "The Red-Headed League", so I used my memory of the story to confirm the later words.
+
+The ciphertext ends mid-word ("HADTRAM" is probably "HAD TRAMPED"). It also begins mid-sentence, so the opening letters "HT" are the tail of an earlier word.
+
+Four plaintext letters (K, Q, X, Z) never appear, so their cipher letters in the key are arbitrary placeholders. The key lists the cipher letter for each plaintext letter A–Z.
+
+KEY: JMHEKTOPWCFYDSXVGRLBQIUNAZ
+PLAINTEXT: HTPROVEUSEFULSOIJUSTORDEREDHIMTOPUTUPTHESHUTTERSFORTHEDAYANDTOCOMERIGHTAWAYWITHMEHEWASVERYWILLINGTOHAVEAHOLIDAYSOWESHUTTHEBUSINESSUPANDSTARTEDOFFFORTHEADDRESSTHATWASGIVENUSINTHEADVERTISEMENTINEVERHOPEDTOSEESUCHASIGHTASTHATAGAINMRHOLMESFROMNORTHSOUTHEASTANDWESTEVERYMANWHOHADASHADEOFREDINHISHAIRHADTRAM
