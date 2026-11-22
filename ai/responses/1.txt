@@ -1,0 +1,23 @@
+You are a cryptanalyst. The following ciphertext was produced by a Vigenere cipher with an unknown key of 3-12 letters.
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+ZQDSCRAYFVCCQOAEYCWRIWKZIOAKJNRZDGEBHMDVDSAKMENZDRQBDCHWNJMZBQQWXAVVMWDQHWWBJSMOMQXIURNNVMENJVVCXOYE
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+Frequency-only fits are noisy at 100 letters, so I'll score by IC and refine with bigram/quadgram-style hill climbing.
+
+I recovered a 9-letter key, DJVQVZTKJ.
+
+The index of coincidence per column did not isolate a single period cleanly. It peaked at lengths 6, 9 and 12. I therefore ranked the top letter choices per column by an n-gram model across each of those lengths. Length 9 gave a clear English result, while the other two gave gibberish.
+
+The plaintext reads: WHICH SHOWS THAT BLOTTING PAPER HAS BEEN USED IF IT HAD BEEN WRITTEN STRAIGHT OFF AND THEN BLOTTED NONE WOULD BE OF A DEEP B…
+
+The key is not a dictionary word, but the plaintext is fluent English throughout. The last few letters look cut off mid-word. I did not check the last letters of the plaintext against the ciphertext by hand.
+
+KEY: DJVQVZTKJ
+PLAINTEXT: WHICHSHOWSTHATBLOTTINGPAPERHASBEENUSEDIFITHADBEENWRITTENSTRAIGHTOFFANDTHENBLOTTEDNONEWOULDBEOFADEEPB
