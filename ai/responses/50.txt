@@ -1,0 +1,17 @@
+You are a cryptanalyst. The following ciphertext was produced by a monoalphabetic substitution cipher (random 26-letter key).
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+ATJWLDLGJDTLVVXUIAATJGATXATJMAAJDJHIABJRLDJTJUXVELMXGHBJRLDJTJJFJGQGJVATXAELMTXHDJAMDGJHRDLKBDIUALYVIAGJUUVIATWLGUIHJDXBYJWLGRMUILGIHLGLAQGLVXSMDEKXGHIHELMUJJGLATIGZVTIWTXDLMUJHELMDUMUNIWILGUVTJGELMDJAMDGJHLGTJXDIGZATJWDEXGHRLMGHELMDRXATJDRXAXYYEIGSMDJHVIAGJUUGLATIGZHJRIGIAJATJWLDLGJDVTXAHLELMKJXGVI
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+I solved this by hand from the ciphertext, starting with the frequent three-letter word ATJ ("THE") and building the key out from there. The recovered plaintext reads as a coherent English passage. The ciphertext ends mid-phrase ("WHAT DO YOU MEAN WI"), so the plaintext does too.
+
+Q, X and Z never appear in the plaintext, so their cipher letters (C, O, P) are arbitrary assignments.
+
+KEY: XBWHJRZTISQYKGLNCDUAMFVOEP
+PLAINTEXT: THECORONERHOWWASITTHENTHATHEUTTEREDITBEFOREHESAWYOUANDBEFOREHEEVENKNEWTHATYOUHADRETURNEDFROMBRISTOLWITNESSWITHCONSIDERABLECONFUSIONIDONOTKNOWAJURYMANDIDYOUSEENOTHINGWHICHAROUSEDYOURSUSPICIONWHENYOURETURNEDONHEARINGTHECRYANDFOUNDYOURFATHERFATALLYINJUREDWITNESSNOTHINGDEFINITETHECORONERWHATDOYOUMEANWI
