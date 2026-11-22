@@ -1,0 +1,19 @@
+You are a cryptanalyst. The following ciphertext was produced by a Vigenere cipher with an unknown key of 3-12 letters.
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+AMSAXSUAQELQQVHZBMQLIIUNXXFRLGSTXGCBZPXAFRCFMVHBOETRFGIWOACFNVRCPIKNLPDVHXFRAFHIQGJNLSWQJTMENSUALJDR
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+The key looks nearly right at length 8, but one column is off by a Caesar shift. I'll fix it and decrypt again.
+
+The key is XEYNUODI (length 8). I found it by frequency analysis of each column, then corrected one column that was off by a Caesar shift.
+
+The plaintext reads as English: "…I understand where is your father's place of business, he travels for West House, Marbank, the great claret importers, off…". It ends mid-word, so the last few letters are cut off.
+
+KEY: XEYNUODI
+PLAINTEXT: DIUNDERSTANDWHEREISYOURFATHERSPLACEOFBUSINESSHETRAVELSFORWESTHOUSEMARBANKTHEGREATCLARETIMPORTERSOFFE
