@@ -1,0 +1,19 @@
+You are a cryptanalyst. The following ciphertext was produced by a monoalphabetic substitution cipher (random 26-letter key).
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+KVIJDSJSHEDETKJEVQDAHIVAIVBIWEJXSHEKEYLGBIRQDYJBIRMIDEPSEDAIDTSHEXKQDRHIVESJSHENHEFQVQVIDTLBQKNQDXIE
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+The first pass scored poorly, so I'll rebuild the solver with a proper n-gram model trained on English text found on this machine.
+
+The plaintext reads as English: "...aversion to the Negroes and his dislike of the Republican policy in extending the franchise to them. He was a singular man fie...". The text is cut off at both ends, so the first and last words are partial.
+
+I found the key with a hill-climbing solver scored on English quadgram statistics. Two letters were swapped in the first result, so I corrected them by hand ("DISLIME" became "DISLIKE", and "THEY HE" became "THEM HE").
+
+KEY: DLQNEWBHIORUYMZXACTGJSKFPV
+PLAINTEXT: RSIONTOTHENEGROESANDHISDISLIKEOFTHEREPUBLICANPOLICYINEXTENDINGTHEFRANCHISETOTHEMHEWASASINGULARMANFIE
