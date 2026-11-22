@@ -1,0 +1,21 @@
+You are a cryptanalyst. The following ciphertext was produced by a monoalphabetic substitution cipher (random 26-letter key).
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+DDIYFRFBLBGYUXRJEPXFITLGXOLSRDDLUIYFRLHJRSUXFGFIRYOLXGOGKIKGYFITTRDPVYRJXVRQLOBITBXFSLGVLUPMJSRVALBIYUGXVGDDTDPVMRJFSLLXIYFBLYLIKBARPSBRRUGYUBPYKDIQLGYIVVLYXLRXFSITBJLGFBLSRWLSFBLDGYUXTGMLGBRPXLRYJISLGXQLUASGUXFSLLFGXFBLFSGIYXFLGVLURJJGKGIYRYIFXOGHHLXXISXGIUFBLXFGFIRYVGXFLSOBLYUIUIFASLGQRPFIBLGSFBGF
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+I recovered the key by working from common words and a few partial matches, then confirming each letter against the whole text.
+
+Starting point: "FBL" is almost certainly "THE". That gave "THEHANDSOF" and then "JUSTICEASWEROLLEDINTO".
+Place name: "EYFORDSTATION" points to Eyford, the Sherlock Holmes story "The Engineer's Thumb".
+Filling in the rest: The remaining letters fell out of recognisable phrases like "NEIGHBOURHOOD", "OSTRICHFEATHER", "LANDSCAPE" and "BRADSTREET". The ending reads naturally as "yes sir said the station master".
+
+The plaintext starts mid-sentence at "LLINTO…", so the first word is cut off. Q, X and Z never appear in the text, so their key positions are arbitrary. I assigned them the three unused cipher letters C, N and Z.
+
+KEY: GATULJKBIEQDVYRMCSXFPWONHZ
+PLAINTEXT: LLINTOTHEHANDSOFJUSTICEASWEROLLEDINTOEYFORDSTATIONWESAWAGIGANTICCOLUMNOFSMOKEWHICHSTREAMEDUPFROMBEHINDASMALLCLUMPOFTREESINTHENEIGHBOURHOODANDHUNGLIKEANIMMENSEOSTRICHFEATHEROVERTHELANDSCAPEAHOUSEONFIREASKEDBRADSTREETASTHETRAINSTEAMEDOFFAGAINONITSWAYYESSIRSAIDTHESTATIONMASTERWHENDIDITBREAKOUTIHEARTHAT
