@@ -1,0 +1,18 @@
+You are a cryptanalyst. The following ciphertext was produced by a Vigenere cipher with an unknown key of 3-12 letters.
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+XMTJNBOQJXQBQDZSWBQJOIHSFHNSUUJOQJQDODQMGMQCWPEGEBINYFWOWFEDFOUJVWESLFNWBALGNHWXLGJDHUDWQZOSMIURFTQDOTLSTQVJEMIPPKPZFREGLECELGJQVUUCFWYLGJUNGNMENEZDXFUJVWESQAUJBAIVPHCDLSMFZNPBEIYWMAFYTRMEVEZDNOFNFMENEZDKMNUJMMZZLDXISTTREBSWMMFFJCTULTLZSENIFZUADWCNUGTEIFBLAMOBZJUKQTSGTSCNWSCUTZFDXUNWUILIYFZMHRTTOYIE
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+Length 11 gives mostly readable text with a few columns wrong. I'll refine the key by hill-climbing.
+
+The key is an 11-letter Vigenère key. I found it by frequency analysis, then confirmed it against a recognizable passage and checked that every key position stays consistent across the whole text.
+
+The plaintext is a passage from Conan Doyle's "The Five Orange Pips." The final "T" may be a stray trailing letter.
+
+KEY: QILSZFBNFCI
+PLAINTEXT: HEIROWNDEVILISHTRADEMARKUPONTHEMITISWELLTHOUGHTOFWHATDOYOUMEANHETOOKANORANGEFROMTHECUPBOARDANDTEARINGITTOPIECESHESQUEEZEDOUTTHEPIPSUPONTHETABLEOFTHESEHETOOKFIVEANDTHRUSTTHEMINTOANENVELOPEONTHEINSIDEOFTHEFLAPHEWROTESHFORJOTHENHESEALEDITANDADDRESSEDITTOCAPTAINJAMESCALHOUNBARQUELONESTARSAVANNAHGEORGIAT
