@@ -1,0 +1,19 @@
+You are a cryptanalyst. The following ciphertext was produced by a Vigenere cipher with an unknown key of 3-12 letters.
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+OEUMMHSYQYGNOMLWYAZLRLMQCGZFTRSLMSFSXMDJJPMVYGFJNLHSYHPHCUBIJPLXJCYAZLRGYQWGPPDPSHYQCHSYDOITHNAHTUKEOWYRRVLNXCOCQDUOTNDBZZHFDCCHDUGZZSFSWIMCGEUQMTDUUYBYUGZIEHNLSPPDPFPUBFSOORUSOCCYHWURRVPUQRVLNRMAPQGCFPZZPCFNHLHSYZRZLHSGQLMGYHEYQCRDNDPBAIRRCQUAMOEQZQGPYMQKTHFGBRCMRVPNQMIRBNDOHUUCKTNGRVPFDRHPLRJGNUQT
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+I'll run a statistical attack on the ciphertext: find the key length by index of coincidence, then solve each key position by frequency analysis.
+
+The key is five letters long, and it decrypts the whole ciphertext into clean English. The index of coincidence peaks at lengths 5 and 10 (about 0.074 and 0.071, against roughly 0.04 for other lengths), so the key is 5 letters. Frequency analysis on each of the five columns gave OLUZY.
+
+The plaintext reads: "At an other as cunning and as resolute as themselves was upon their track. Very long and very severe were the equinoctial gales that year. We waited long for news of the Lone Star of Savannah, but none ever reached us. We did at last hear that somewhere far out in the Atlantic a shattered sternpost of a boat was seen swinging in the trough of a wave, with the letters L.S. carved..." This appears to be the Conan Doyle story "The Five Orange Pips."
+
+KEY: OLUZY
+PLAINTEXT: ATANOTHERASCUNNINGANDASRESOLUTEASTHEMSELVESWASUPONTHEIRTRACKVERYLONGANDVERYSEVEREWERETHEEQUINOCTIALGALESTHATYEARWEWAITEDLONGFORNEWSOFTHELONESTAROFSAVANNAHBUTNONEEVERREACHEDUSWEDIDATLASTHEARTHATSOMEWHEREFAROUTINTHEATLANTICASHATTEREDSTERNPOSTOFABOATWASSEENSWINGINGINTHETROUGHOFAWAVEWITHTHELETTERSLSCARV
