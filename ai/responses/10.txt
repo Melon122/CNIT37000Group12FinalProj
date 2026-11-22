@@ -1,0 +1,19 @@
+You are a cryptanalyst. The following ciphertext was produced by a Vigenere cipher with an unknown key of 3-12 letters.
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+RRYAILQBGUSQFIIDGYIYPIMJUPOFJHEBWXLCWYGECNQIUPFGCAGDFPXCCAPJCNKNGCWMGSGRYKYFKBCIRRGCAQSLRYZBCPEDKQIH
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+The key has 5 letters. At that length the decryption turns into readable English, and the other lengths I tried (3 to 12) gave gibberish. Length 10 gave the same key repeated, with a few column errors.
+
+I broke it by scoring each key column against English letter frequencies. The plaintext reads like a line from a story. The opening "THA" looks like the tail of a word cut off at the start of the passage, and the final "N" likely begins the next word.
+
+Read with spaces added, it is: "(th)a long draught of water. You are hungry, I remarked. Starving, it had escaped my memory. I have had nothing since breakfast" followed by "n".
+
+KEY: YKYPU
+PLAINTEXT: THALONGDRAUGHTOFWATERYOUAREHUNGRYIREMARKEDSTARVINGITHADESCAPEDMYMEMORYIHAVEHADNOTHINGSINCEBREAKFASTN
