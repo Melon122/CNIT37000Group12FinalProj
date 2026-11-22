@@ -1,0 +1,17 @@
+You are a cryptanalyst. The following ciphertext was produced by a Vigenere cipher with an unknown key of 3-12 letters.
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+JCBHFEDAIOEOUJJNNVMXSQKSJZRVANLSHOBPRESFMXJHNYYBLSHTBWOEOUJBONDJRDYJSTTQJASVMBGYEJJOGTXIVPVZKUWJVTGO
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+Length 9 looks closest to English, but the key still seems off. I'll refine it with a stronger scoring search.
+
+The key is VXKDFBVNC, found by hill-climbing on a score for common English words. It decrypts to readable English, a Sherlock Holmes-style passage about a train from Paddington. I did not check it against a source text.
+
+KEY: VXKDFBVNC
+PLAINTEXT: OFREADINGTHEREISATRAINFROMPADDINGTONWHICHWOULDBRINGYOUTHEREATABOUTVERYGOODISHALLCOMEDOWNINACARRIAGET
