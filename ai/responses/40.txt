@@ -1,0 +1,21 @@
+You are a cryptanalyst. The following ciphertext was produced by a monoalphabetic substitution cipher (random 26-letter key).
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+YWTYICSMBGTMILYEWJCSYXCNMMEMQCYATMVQWJCSCSMCMOCGVQCSMNDTGNSYICSMLGJVCYTMVBCSMVYXCJVCYCSMTYVBNWGNSYIC
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+Starting with a frequency and pattern analysis, then I'll run a solver.
+
+The recovered plaintext reads as English: the opening is "(H)OWL OF THE GALE FROM WITHOUT SEEMED TO BLEND WITH THE TEXT AND THE SPLASH OF THE RAIN TO LENGTHEN OUT INTO THE LONG SWASH OF T…". The first and last words are cut off. Only 18 of the 26 cipher letters occur in the ciphertext, so the key for the other eight is arbitrary (I assigned them so the key is a full permutation).
+
+I found it by anchoring on frequent patterns: CSM=THE, NMMEMQ=SEEMED, GVQ=AND, then ran a word-segmentation hill-climb to fill in the rest.
+
+The key lists, for each cipher letter A through Z in order, the plaintext letter it decodes to.
+
+KEY: BGTPMJAQFIZRESXYDKHLCNWUOV
+PLAINTEXT: OWLOFTHEGALEFROMWITHOUTSEEMEDTOBLENDWITHTHETEXTANDTHESPLASHOFTHERAINTOLENGTHENOUTINTOTHELONGSWASHOFT
