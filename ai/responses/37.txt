@@ -1,0 +1,23 @@
+You are a cryptanalyst. The following ciphertext was produced by a monoalphabetic substitution cipher (random 26-letter key).
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+BJYFDBWNWTBBJBAWCWEWRNZBWPMNTAWNEJCUAJEMWTBAWDFNZBAWNFMLNKPWDBEHXFTAWPHJKVJJPDFVABZDPTBZNBWPYJNBAWBW
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+Hand analysis is slow here, so I'll run a solver.
+
+No word lists are installed, so I'll build an n-gram model from Python's bundled English documentation and run a hill-climbing solver.
+
+The first result is close but not clean English, so I'll add more natural-English text to the corpus and run more restarts.
+
+The plaintext is a Sherlock Holmes passage, cut off after "THE TE". The hill-climbing solver got most of it. I fixed the CELEBRATED and SHERLOCK letters by hand and checked every cipher letter against the result.
+
+The key is cipher-to-plain, listed A through Z. Five cipher letters (G, I, O, Q, S) never appear in the ciphertext, so their plaintext values are arbitrary placeholders.
+
+KEY: HTCNLIJYQOUPMRVDXBZSKGEWFA
+PLAINTEXT: TOFINTERESTTOTHECELEBRATEDMRSHERLOCKHOLMESTHENIRATHERIMPRUDENTLYWISHEDYOUGOODNIGHTANDSTARTEDFORTHETE
