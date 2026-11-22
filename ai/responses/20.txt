@@ -1,0 +1,17 @@
+You are a cryptanalyst. The following ciphertext was produced by a Vigenere cipher with an unknown key of 3-12 letters.
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+VHCYPCVKSZSLVGAJYLOSDOLCWIOPIQOSDOLCGERZIXZOGVLFJTIDRQJJJZFYISLKILIWWGZYIMYPWYOLCMIGNRMRELJXFZVTVGYIGWJTCIAFDGFZRRDXJZWYHIKWIPJJRCIJZEEPIRJEQVPYMCMAEUZIIASPKYPZPWISKDRYGWCMZGXIQVPJMIBCIYYIBHILRLMVVCNSSIHGIFMYCYIHKDRBVRBVFMQIRCIYBIMAXUZRRTSLZCCVVQVVCZPGBMZGIYKTJTMLKIPNSLJRKJRBVCYOIJZZCISAGSAFXMYYLXEL
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+The key is VEY, a three-letter key repeated across the message. Frequency analysis picked it out cleanly, and the decrypted text reads as fluent English.
+
+The plaintext is the opening of the Red-Headed League advertisement from the Sherlock Holmes story. It ends mid-sentence ("...TO DUNCAN"), where the ciphertext was cut off.
+
+KEY: VEY
+PLAINTEXT: ADEDLEAGUEONACCOUNTOFTHEBEQUESTOFTHELATEEZEKIAHHOPKINSOFLEBANONPENNSYLVANIAUSATHEREISNOWANOTHERVACANCYOPENWHICHENTITLESAMEMBEROFTHELEAGUETOASALARYOFAWEEKFORPURELYNOMINALSERVICESALLREDHEADEDMENWHOARESOUNDINBODYANDMINDANDABOVETHEAGEOFTWENTYONEYEARSAREELIGIBLEAPPLYINPERSONONMONDAYATELEVENOCLOCKTODUNCAN
