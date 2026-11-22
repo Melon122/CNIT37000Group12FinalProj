@@ -1,0 +1,21 @@
+You are a cryptanalyst. The following ciphertext was produced by a monoalphabetic substitution cipher (random 26-letter key).
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+FJQZSFYFCPNSNWXFZATSWSBVNPCQVPDTYUVCPAQDFCQUWNXFSUQCVZPVYYSUFNQMCQVSRQFRYQWHTNSXVPQTRXOXWZPSFCTZVBVOVZPQIRYVWZVDSQCBVCPNWUVPZSAQQZVSSUQSVAYQSQZXWZTSQNAQDFCQWNVBDCVZJFTSFDSUQBWZPFBVSSUQFSUQCNWPQFDSUQCFVPUQAQLJFZQPSFXQVZPSUQZAQMVZBVYJWZMWZSFSUQRVCJWNYWRRQPFTSRTSFZXOSUWZMNVZPDFYYFBQPUWXNFXQBFXVZLVXQSVY
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+I recovered most of the key by reading the text, and the plaintext is a garbled version of a passage from Conan Doyle's "The Adventure of the Noble Bachelor." Three cipher letters (E, G, K) never appear in the ciphertext, so I assigned them arbitrarily to the plaintext letters Q, V and Z. The final few words (HIMSOMEWOMANCAMETAL) look like noise, so the plaintext is not fully clean there.
+
+How I got there:
+
+The pattern SUQ gave THE, and the pattern ending in SVAYQ gave TABLE.
+The context "HADNT BEEN AT THE TABLE" gave more letters.
+LORDSTSIMON, FRANK and BECKONED confirmed the rest.
+
+KEY: VALPQDMUWHJYXZFRECNSTGBIOK
+PLAINTEXT: OPENTOLORDSTSIMONBUTITWASDREADFULHARDBEFOREHISMOTHERANDALLTHOSEGREATPEOPLEIJUSTMADEUPMYMINDTORUNAWAYANDEXPLAINAFTERWARDSIHADNTBEENATTHETABLETENMINUTESBEFOREISAWFRANKOUTOFTHEWINDOWATTHEOTHERSIDEOFTHEROADHEBECKONEDTOMEANDTHENBEGANWALKINGINTOTHEPARKISLIPPEDOUTPUTONMYTHINGSANDFOLLOWEDHIMSOMEWOMANCAMETAL
