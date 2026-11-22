@@ -1,0 +1,17 @@
+You are a cryptanalyst. The following ciphertext was produced by a Vigenere cipher with an unknown key of 3-12 letters.
+The plaintext is English text with all spaces and punctuation removed, uppercase A-Z only.
+Recover the key and the plaintext. Do not ask questions; give your best attempt.
+
+Ciphertext:
+BTHVTTEMXBMXAGBKTJMTCUWEWXJMWXVLBTBEGIFLDLCHLUJXEFVBTZWSPCQQUJFVXRKMXPZOZDXAPBLXEMWIWHHPTIUJPENQPMFA
+
+End your answer with exactly these two lines:
+KEY: <key>
+PLAINTEXT: <plaintext with no spaces>
+
+The key is a 3-letter word, IFX. A frequency attack at key lengths 3 to 12 turned up IFX, with its repeats at lengths 6, 9 and 12. It decrypts to readable English, a line from a Sherlock Holmes story ("A Case of Identity"), so no further checking was needed.
+
+Plaintext read with word breaks: "to know what has become of Mr Hosmer Angel, why did you come away to consult me in such a hurry, asked Sherlock Holmes with his".
+
+KEY: IFX
+PLAINTEXT: TOKNOWWHATHASBECOMEOFMRHOSMERANGELWHYDIDYOUCOMEAWAYTOCONSULTMEINSUCHAHURRYASKEDSHERLOCKHOLMESWITHHIS
